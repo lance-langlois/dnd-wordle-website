@@ -1,0 +1,35 @@
+name: DNDle CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on:  ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dnd-wordle-website/package-lock.json
+
+      - name: Installing dependencies
+        working-directory: dnd-wordle-website
+        run: npm ci
+
+      - name: Running tests
+        working-directory: dnd-wordle-website
+        run: npm test -- --run
+
+      
+
+  
