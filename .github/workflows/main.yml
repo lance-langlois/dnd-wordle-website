@@ -28,7 +28,7 @@ jobs:
 
       - name: Running tests
         working-directory: dnd-wordle-website
-        run: npm test -- --run
+        run: npm test
 
       
 
