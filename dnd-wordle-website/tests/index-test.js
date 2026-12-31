@@ -1,13 +1,15 @@
 import test from 'node:test'
 import assert from 'node:assert';
+import 'dotenv/config'
 import { getDay } from '../backend/index.js';
 
-test('gets today\'s date in UTC', () => {
-    const day = getDay();
-    assert.ok(day instanceof Date, true);
+test('sends out correct output', () => {
+    const midnight = getDay();
+    
+    assert.equal(typeof midnight === 'number', true);
 });
 
-test('correct EPOCH time', () => {
-    const outputEPOCH = getDay();
-    console.log(outputEPOCH);
+test('correct midnight time', () => {
+    const outputMidnight = getDay();
+    console.log(outputMidnight);
 });
