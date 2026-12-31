@@ -1,12 +1,16 @@
 import 'dotenv/config'
 
-function getDay() {
-    const utc = new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()));
-    return utc;
+export function getDay() {
+    const launchDate = new Date('/');
+
+    const utc = Date.now()
+
+    const ms = 1000 * 60 * 60 * 24;
+
+    return ms * Math.floor(utc / ms);
 }
 
 
-function getDailyAnswers() {
-
-    const day = getDay();
+export function getDailyAnswers() {
+    const EPOCH = getDay();
 }
